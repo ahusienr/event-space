@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: #FAF8F5;
+  color: #231B15;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, select, textarea, button { font-family: inherit; }
+
+::selection { background: #FAECE7; color: #4A1B0C; }
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Focus ring */
+:focus-visible { outline: 2px solid #D85A30; outline-offset: 2px; border-radius: 4px; }
+button:focus-visible { outline: 2px solid #D85A30; outline-offset: 2px; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #D5C5B8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B5A595; }
+
+.offline-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: #993C1D; color: #FAECE7;
+  text-align: center; padding: 6px; font-size: 12px; font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* ═══ HAMBURGER MENU ═══ */
+.hamburger-btn { display: none !important; }
+
+@media (max-width: 768px) {
+  .hamburger-btn { display: flex !important; }
+}
+
+/* ═══ MOBILE RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  /* Hamburger menu logic */
+  .hamburger-btn { display: flex !important; }
+  
+  /* Navbar nav items - hidden by default on mobile, shown when .nav-open */
+  .nav-items-desktop {
+    display: none !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding-top: 8px !important;
+    gap: 6px !important;
+  }
+  .nav-items-desktop.nav-open {
+    display: flex !important;
+  }
+  .nav-items-desktop > button,
+  .nav-items-desktop > a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Hero */
+  h1 { font-size: 26px !important; line-height: 1.2 !important; }
+
+  /* Stats */
+  [style*="minmax(150px"] { grid-template-columns: repeat(2, 1fr) !important; }
+  
+  /* Event cards */
+  [style*="minmax(230px"] { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)) !important; }
+
+  /* Detail page */
+  [style*="minmax(0,1.6fr)"] { grid-template-columns: 1fr !important; }
+
+  /* Mobile sticky bar */
+  .mobile-sticky-bar { display: flex !important; padding-bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important; }
+
+  /* Footer */
+  footer [style*="minmax(200px"] { grid-template-columns: 1fr 1fr !important; gap: 20px !important; }
+
+  /* Search bar */
+  [style*="width: 560px"], [style*="width: 520px"] { width: 100% !important; max-width: 100% !important; }
+  [style*="padding: 5px 5px 5px 22px"] { padding: 5px 5px 5px 14px !important; }
+  
+  /* Navbar */
+  nav { padding: 10px 14px !important; }
+
+  /* Checkout & Login forms */
+  [style*="max-width: 480px"] { max-width: 100% !important; padding: 12px !important; }
+  [style*="max-width: 380px"] { max-width: 100% !important; padding: 12px !important; }
+  
+  /* Tables scrollable */
+  table { font-size: 11px !important; }
+  td, th { padding: 8px 6px !important; }
+  
+  /* Admin forms */
+  [style*="minmax(220px"] { grid-template-columns: 1fr !important; }
+  [style*="minmax(200px"] { grid-template-columns: 1fr !important; }
+  [style*="minmax(340px"] { grid-template-columns: 1fr !important; }
+  [style*="minmax(300px"] { grid-template-columns: 1fr !important; }
+  [style*="minmax(180px"] { grid-template-columns: repeat(2, 1fr) !important; }
+  [style*="minmax(170px"] { grid-template-columns: repeat(2, 1fr) !important; }
+  [style*="minmax(240px"] { grid-template-columns: 1fr !important; }
+
+  /* Sidebar */
+  [style*="margin-left: 240px"] { margin-left: 0 !important; }
+  [style*="margin-left: 64px"] { margin-left: 0 !important; }
+  
+  /* Main content padding */
+  main { padding: 12px !important; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 22px !important; }
+  
+  /* Single column for all grids */
+  [style*="minmax(155px"], [style*="minmax(180px"], 
+  [style*="minmax(170px"], [style*="minmax(150px"] 
+  { grid-template-columns: 1fr !important; }
+  
+  footer [style*="minmax(200px"] { grid-template-columns: 1fr !important; }
+  
+  /* AI assistant full width */
+  [style*="width: 340px"] { width: calc(100vw - 32px) !important; left: 16px !important; right: 16px !important; }
+}
